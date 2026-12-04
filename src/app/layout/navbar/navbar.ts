@@ -12,6 +12,7 @@ import { filter, map } from 'rxjs';
 export class Navbar {
   private readonly router = inject(Router);
   readonly searchTerm = signal('');
+  readonly navigationOpen = input(false);
   readonly navigationToggle = output<void>();
 
   private readonly currentUrl = toSignal(

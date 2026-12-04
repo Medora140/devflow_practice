@@ -1,1 +1,12 @@
-<p>main-layout works!</p>
+<div class="app-shell">
+  @if (isNavigationOpen()) {
+    <button class="sidebar-backdrop" type="button" (click)="closeNavigation()"></button>
+  }
+  <app-sidebar [isOpen]="isNavigationOpen()" (closed)="closeNavigation()" />
+  <div class="main-area">
+    <app-navbar [navigationOpen]="isNavigationOpen()" (navigationToggle)="toggleNavigation()" />
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

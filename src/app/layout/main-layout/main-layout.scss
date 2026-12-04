@@ -1,0 +1,43 @@
+@use '../../../styles/variables' as *;
+
+:host{
+    display: block;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-shell{
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+    background-color: $color-bg;
+    color: $color-text-primary;
+
+    .main-area{
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+
+        app-navbar{
+            flex-shrink: 0;
+        }
+        .page-content{
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+            padding: 2rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+    }
+}
+.sidebar-backdrop{
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    border: 0;
+    background-color: $color-overlay;
+}

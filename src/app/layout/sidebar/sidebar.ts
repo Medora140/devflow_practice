@@ -8,7 +8,7 @@ import {Router, RouterLink, RouterLinkActive} from '@angular/router';
   templateUrl: './sidebar.html',
 })
 export class Sidebar {
-  // readonly isOpen=input(false);
+  readonly isOpen=input(false);
   readonly closed= output<void>();
   private readonly router = inject(Router);
 }

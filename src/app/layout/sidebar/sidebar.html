@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close,home,token,apps,settings_accessibility,settings"
+    />
+  </head>
+  <body>
+    <aside id="primary-sidebar" class="sidebar">
+      <button class="sidebar-close" type="button" (click)="closed.emit()">
+        <span class="material-symbols-outlined"> close </span>
+      </button>
+      <a routerLink="/dashboard" class="brand">
+        <span class="brand-mark"> D </span>
+        <span>DevFlow</span>
+      </a>
+      <div class="workspace">
+        <div class="workspace-avatar">D</div>
+        <div class="workspace-info">
+          <strong>DevFlow Studio</strong>
+          <span>Free workspace</span>
+        </div>
+      </div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="nav-icon material-symbols-outlined"> home </span>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          routerLink="/projects"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon material-symbols-outlined"> token </span>
+          <span>Projects</span>
+        </a>
+        <a
+          routerLink="/tasks"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon material-symbols-outlined"> apps </span>
+          <span>My Tasks</span>
+        </a>
+        <a
+          routerLink="/team"
+          routerLinkActive="active"
+        >
+          <span class="nav-icon material-symbols-outlined"> settings_accessibility </span>
+          <span>Team</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="nav-label">PREFERENCES</p>
+        <nav class="nav">
+          <a
+            routerLink="/settings"
+            routerLinkActive="active"
+          >
+            <span class="nav-icon material-symbols-outlined"> settings </span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+  </body>
+</html>

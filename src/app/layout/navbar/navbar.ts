@@ -22,5 +22,16 @@ export class Navbar {
     {initialValue: this.router.url},
   );
 
-  readonly pageTitle = 'Over';
+  readonly pageTitle = computed(()=>{
+    const path = this.currentUrl().split('?')[0];
+    if(path.startsWith('/projects')) return 'Projects';
+    if(path.startsWith('/tasks')) return 'My Tasks';
+    if(path.startsWith('/team')) return 'Team';
+    if(path.startsWith('/settings')) return 'Settings';
+    return 'Overview';
+  });
+  searchTasks(event: Event): void {
+    event.preventDefault();
+    const query = this.searchTerm().trim();
+  }
 }

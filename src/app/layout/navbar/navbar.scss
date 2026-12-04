@@ -1,0 +1,63 @@
+@use '../../../styles/variables' as *;
+
+:host {
+    display: block;
+}
+
+.menu-toggle{
+    display: none;
+}
+
+.topbar{
+    display: flex;
+    min-height: 4.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid $color-border-soft;
+    background-color: $color-surface;
+
+    .breadcrumb{
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: $color-text-muted;
+        font-size:0.8rem;
+        
+        strong{
+            color: $color-text-primary;
+            font-size: 650;
+        }
+        .seperator{
+            color: $color-border-muted;
+        }
+    }
+    &-actions{
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        .search-box{
+            display: flex;
+            width: 15rem;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.6rem;
+            border: 1px solid $color-border;
+            border-radius: 0.5rem;
+            background-color: $color-surface-soft;
+            color: $color-text-muted;
+
+            input{
+                width: 100%;
+                min-width: 0;
+                border: 0;
+                outline: none;
+                background: none;
+                color: $color-text-secondary;
+                font: inherit;
+                font-size: 0.75rem;
+            }
+        }
+    }
+}

@@ -11,9 +11,11 @@
   </head>
   <body>
     <aside id="primary-sidebar" class="sidebar">
-      <button class="sidebar-close" type="button" (click)="closed.emit()">
+      <div class="btn-close">
+        <button class="sidebar-close" type="button" (click)="closed.emit()">
         <span class="material-symbols-outlined"> close </span>
       </button>
+      </div>
       <a routerLink="/dashboard" class="brand">
         <span class="brand-mark"> D </span>
         <span>DevFlow</span>

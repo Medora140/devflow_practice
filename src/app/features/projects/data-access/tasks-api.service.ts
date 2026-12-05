@@ -80,5 +80,9 @@ export class TasksApiService {
       updatedAt: '2026-10-31T11:45:00.000Z',
     },
   ]);
-  
+  readonly tasks = this.tasksState.asReadonly();
+  getTasksByProject(projectId: string): Signal<Task[]>{
+    return computed(()=> this.tasksState().filter((task)=>
+    task.projectId === projectId));
+  }
 }

@@ -1,113 +1,128 @@
 @use 'sass:color';
 @use '../../../styles/variables' as *;
 
-:host{
-    display: block;
-    flex: 0 0 16rem;
+:host {
+  display: block;
+  flex: 0 0 16rem;
+}
+.btn-close {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  .sidebar-close {
+    width: 1.5rem;
+    height: 1.5rem;
+    .material-symbols-outlined {
+      display: flex;
+      justify-content: center;
+      font-size: 1rem;
+      align-items: center;
+    }
+  }
 }
 
 .sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1.5rem 1rem 1rem;
+  background-color: $color-sidebar-bg;
+  color: $color-text-sidebar;
+
+  .brand {
     display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    padding: 1.5rem 1rem 1rem;
-    background-color: $color-sidebar-bg;
-    color: $color-text-sidebar;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.8rem;
+    color: $color-text-on-dark;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
 
-    .brand{
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin: 0 0 1.8rem;
-        color: $color-text-on-dark;
-        font-size: 1.4rem;
-        font-weight: 700;
-        text-decoration: none;
-
-        &-mark{
-            display: grid;
-            width: 2rem;
-            height: 2rem;
-            place-items: center;
-            border-radius: 0.6rem;
-            background-color: $color-primary-light;
-            color: $color-white;
-        }
-
+    &-mark {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border-radius: 0.6rem;
+      background-color: $color-primary-light;
+      color: $color-white;
     }
-    .workspace{
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.7rem 0.6rem;
-        border: 1px solid color.adjust($color-sidebar-surface,$lightness: 5%);
-        border-radius: 0.6rem;
-        background-color: $color-sidebar-surface;
+  }
+  .workspace {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.6rem;
+    border: 1px solid color.adjust($color-sidebar-surface, $lightness: 5%);
+    border-radius: 0.6rem;
+    background-color: $color-sidebar-surface;
 
-        &-avatar{
-            display: grid;
-            flex: 0 0 2rem;
-            width: 2rem;
-            height: 2rem;
-            place-items: center;
-            border-radius: 0.5rem;
-            background-color: color.adjust($color-sidebar-surface, $lightness:5%);
-            color: $color-white;
-            font-weight: 700;
-        }
+    &-avatar {
+      display: grid;
+      flex: 0 0 2rem;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border-radius: 0.5rem;
+      background-color: color.adjust($color-sidebar-surface, $lightness: 5%);
+      color: $color-white;
+      font-weight: 700;
+    }
 
-        &-info{
-            display: flex;
-            min-width: 0;
-            flex: 1;
-            flex-direction: column;
-            gap: 0.25rem;
-            strong{
-                color: $color-bg;
-                font-size: 0.75rem;
-            }
-            span{
-                color: color.adjust($color-sidebar-surface,$lightness: 30%);
-                font-size: 0.7rem;
-            }
-        }
+    &-info {
+      display: flex;
+      min-width: 0;
+      flex: 1;
+      flex-direction: column;
+      gap: 0.25rem;
+      strong {
+        color: $color-bg;
+        font-size: 0.75rem;
+      }
+      span {
+        color: color.adjust($color-sidebar-surface, $lightness: 30%);
+        font-size: 0.7rem;
+      }
     }
-    .nav-label{
-        margin: 1.75rem 0.6rem 0.75rem;
-        color: color.adjust($color-sidebar-surface,$lightness: 30%);
-        font-size: 0.6rem;
-        font-weight: 700;
+  }
+  .nav-label {
+    margin: 1.75rem 0.6rem 0.75rem;
+    color: color.adjust($color-sidebar-surface, $lightness: 30%);
+    font-size: 0.6rem;
+    font-weight: 700;
+  }
+  .nav {
+    display: grid;
+    gap: 0.3rem;
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.5rem;
+      color: color.adjust($color-sidebar-surface, $lightness: 40%);
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition:
+        background 150ms ease,
+        color 150ms ease;
+      &:hover {
+        background: $color-sidebar-surface;
+        color: $color-white;
+      }
+      &.active {
+        background-color: $color-sidebar-accent;
+        color: color.adjust($color-sidebar-accent, $lightness: 70%);
+      }
+      &-icon {
+        width: 1.12rem;
+        text-align: center;
+        font-size: 1rem;
+      }
     }
-    .nav{
-        display: grid;
-        gap: 0.3rem;
-        a{
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.6rem 0.75rem;
-            border-radius: 0.5rem;
-            color: color.adjust($color-sidebar-surface,$lightness: 40%);
-            font-size: 0.8rem;
-            text-decoration: none;
-            transition: background 150ms ease, color 150ms ease;
-            &:hover {
-                background: $color-sidebar-surface;
-                color: $color-white;
-            }
-            &.active{
-                background-color: $color-sidebar-accent;
-                color: color.adjust($color-sidebar-accent, $lightness: 70%);
-            }
-            &-icon{
-                width: 1.12rem;
-                text-align: center;
-                font-size: 1rem;
-            }
-        }
-    }
-    &-bottom{
-        margin-top: auto;
-
-    }
+  }
+  &-bottom {
+    margin-top: auto;
+  }
 }

@@ -13,13 +13,13 @@ export const routes: Routes = [
             },
             {
                 path: 'dashboard',
-                loadComponent: () => import()
+                loadComponent: () => import('./features/dashboard/dashboard').then((m)=> m.Dashboard),
             }
         ]
     },
-//     {
-//     path: '**',
-//     loadComponent: () =>
-//       import('./features/not-found/not-found-page/not-found-page').then((m) => m.NotFoundPage),
-//   },
+    {
+    path: '**',
+    loadComponent: () =>
+      import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+  },
 ];

@@ -1,31 +1,24 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=menu,search"
-    />
-  </head>
-  <body>
-    <header class="topbar">
-      <button class="menu-toggle" (click)="navigationToggle.emit()">
-        <span class="material-symbols-outlined"> menu </span>
-      </button>
-      <div class="breadcrumb">
-        <span>Workspace</span>
-        <span class="seperator">/</span>
-        <strong>{{ pageTitle() }}</strong>
-      </div>
-      <div class="topbar-actions">
-        <form (submit)="searchTasks($event)" class="search-box">
-          <span class="material-symbols-outlined"> search </span>
-          <input type="search" placeholder="Search tasks" [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
-          <button type="submit">Search</button>
-        </form>
-      </div>
-    </header>
-  </body>
-</html>
+<header class="topbar">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Toggle navigation"
+    aria-controls="primary-sidebar"
+    [attr.aria-expanded]="navigationOpen()"
+    (click)="navigationToggle.emit()"
+  >
+    <span class="material-symbols-outlined"> menu </span>
+  </button>
+  <div class="breadcrumb">
+    <span>Workspace</span>
+    <span class="seperator">/</span>
+    <strong>{{ pageTitle() }}</strong>
+  </div>
+  <div class="topbar-actions">
+    <form (submit)="searchTasks($event)" class="search-box">
+      <span class="material-symbols-outlined"> search </span>
+      <input type="search" placeholder="Search tasks" [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>

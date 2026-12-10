@@ -1,50 +1,49 @@
 @use '../../../styles/variables' as *;
 
-:host{
-    display: block;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+:host {
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
 }
 
-.app-shell{
+.app-shell {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background-color: $color-bg;
+  color: $color-text-primary;
+
+  .main-area {
     display: flex;
-    height: 100%;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
     overflow: hidden;
-    background-color: $color-bg;
-    color: $color-text-primary;
 
-    .main-area{
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        min-width: 0;
-        min-height: 0;
-        overflow: hidden;
-
-        app-navbar{
-            flex-shrink: 0;
-        }
-        .page-content{
-            flex: 1;
-            min-width: 0;
-            min-height: 0;
-            padding: clamp(1rem, 3vw, 2rem);
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
+    app-navbar {
+      flex-shrink: 0;
     }
+    .page-content {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      padding: clamp(1rem, 3vw, 2rem);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
 }
-.sidebar-backdrop{
-    position: fixed;
-    z-index: 20;
-    inset: 0;
-    border: 0;
-    background-color: $color-overlay;
+.sidebar-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  border: 0;
+  background-color: $color-overlay;
 }
 
 @media (max-width: 64rem) {
-    .app-shell > .main-area {
-        width: 100%;
-    }
+  .app-shell > .main-area {
+    width: 100%;
+  }
 }

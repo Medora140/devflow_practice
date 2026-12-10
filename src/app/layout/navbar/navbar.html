@@ -1,23 +1,16 @@
 <header class="topbar">
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-label="Toggle navigation"
-    aria-controls="primary-sidebar"
-    [attr.aria-expanded]="navigationOpen()"
-    (click)="navigationToggle.emit()"
-  >
+  <button class="menu-toggle" type="button" (click)="navigationToggle.emit()">
     <span class="material-symbols-outlined"> menu </span>
   </button>
   <div class="breadcrumb">
     <span>Workspace</span>
     <span class="seperator">/</span>
-    <strong>{{ pageTitle() }}</strong>
+    <strong>{{ pageTitle }}</strong>
   </div>
   <div class="topbar-actions">
-    <form (submit)="searchTasks($event)" class="search-box">
+    <form class="search-box">
       <span class="material-symbols-outlined"> search </span>
-      <input type="search" placeholder="Search tasks" [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
+      <input type="search" placeholder="Search tasks" />
       <button type="submit">Search</button>
     </form>
   </div>

@@ -1,139 +1,139 @@
 @use '../../../styles/variables' as *;
 
 :host {
-    display: block;
+  display: block;
 }
 
-.menu-toggle{
-    display: none;
+.menu-toggle {
+  display: none;
 }
 
-.topbar{
+.topbar {
+  display: flex;
+  min-height: 4.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid $color-border-soft;
+  background-color: $color-surface;
+
+  .breadcrumb {
     display: flex;
-    min-height: 4.75rem;
+    min-width: 0;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: 1rem 2rem;
-    border-bottom: 1px solid $color-border-soft;
-    background-color: $color-surface;
+    gap: 0.6rem;
+    color: $color-text-muted;
+    font-size: 0.8rem;
 
-    .breadcrumb{
-        display: flex;
+    strong {
+      overflow: hidden;
+      color: $color-text-primary;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .seperator {
+      color: $color-border-muted;
+    }
+  }
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    .search-box {
+      cursor: pointer;
+      display: flex;
+      width: clamp(10rem, 24vw, 15rem);
+      min-width: 0;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid $color-border;
+      border-radius: 0.5rem;
+      background-color: $color-surface-soft;
+      color: $color-text-muted;
+
+      input {
+        width: 100%;
         min-width: 0;
-        align-items: center;
-        gap: 0.6rem;
-        color: $color-text-muted;
-        font-size:0.8rem;
-        
-        strong{
-            overflow: hidden;
-            color: $color-text-primary;
-            font-weight: 650;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .seperator{
-            color: $color-border-muted;
-        }
-    }
-    &-actions{
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        .search-box{
-            cursor: pointer;
-            display: flex;
-            width: clamp(10rem, 24vw, 15rem);
-            min-width: 0;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 0.6rem;
-            border: 1px solid $color-border;
-            border-radius: 0.5rem;
-            background-color: $color-surface-soft;
-            color: $color-text-muted;
+        border: 0;
+        outline: none;
+        background: none;
+        color: $color-text-secondary;
+        font: inherit;
+        font-size: 0.75rem;
+      }
 
-            input{
-                width: 100%;
-                min-width: 0;
-                border: 0;
-                outline: none;
-                background: none;
-                color: $color-text-secondary;
-                font: inherit;
-                font-size: 0.75rem;
-            }
-
-            button {
-                flex: 0 0 auto;
-            }
-        }
+      button {
+        flex: 0 0 auto;
+      }
     }
+  }
 }
 
 @media (max-width: 64rem) {
-    .menu-toggle {
-        display: inline-grid;
-        flex: 0 0 auto;
-        width: 2.5rem;
-        height: 2.5rem;
-        place-items: center;
-        border: 1px solid $color-border;
-        border-radius: 0.5rem;
-        background: $color-surface;
-        color: $color-text-secondary;
-        cursor: pointer;
-    }
+  .menu-toggle {
+    display: inline-grid;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid $color-border;
+    border-radius: 0.5rem;
+    background: $color-surface;
+    color: $color-text-secondary;
+    cursor: pointer;
+  }
 
-    .topbar {
-        gap: 0.75rem;
-        padding-inline: clamp(1rem, 3vw, 2rem);
+  .topbar {
+    gap: 0.75rem;
+    padding-inline: clamp(1rem, 3vw, 2rem);
 
-        &-actions {
-            min-width: 0;
-            gap: 0.5rem;
-        }
+    &-actions {
+      min-width: 0;
+      gap: 0.5rem;
     }
+  }
 }
 
 @media (max-width: 40rem) {
-    .topbar {
-        min-height: 4rem;
-        padding-block: 0.65rem;
+  .topbar {
+    min-height: 4rem;
+    padding-block: 0.65rem;
 
-        .breadcrumb {
-            flex: 1;
-            gap: 0.35rem;
-            font-size: 0.72rem;
-        }
-
-        &-actions {
-            flex: 0 1 10rem;
-
-            .search-box {
-                width: 100%;
-                padding: 0.5rem;
-
-                input {
-                    font-size: 0.75rem;
-                }
-
-                button {
-                    display: none;
-                }
-            }
-        }
+    .breadcrumb {
+      flex: 1;
+      gap: 0.35rem;
+      font-size: 0.72rem;
     }
+
+    &-actions {
+      flex: 0 1 10rem;
+
+      .search-box {
+        width: 100%;
+        padding: 0.5rem;
+
+        input {
+          font-size: 0.75rem;
+        }
+
+        button {
+          display: none;
+        }
+      }
+    }
+  }
 }
 
 @media (max-width: 22.5rem) {
-    .topbar .breadcrumb > span:first-child,
-    .topbar .breadcrumb .seperator {
-        display: none;
-    }
+  .topbar .breadcrumb > span:first-child,
+  .topbar .breadcrumb .seperator {
+    display: none;
+  }
 
-    .topbar-actions .search-box input {
-        width: 5rem;
-    }
+  .topbar-actions .search-box input {
+    width: 5rem;
+  }
 }

@@ -1,6 +1,6 @@
 import { Injectable, signal, computed, Signal } from '@angular/core';
 
-import { Task, TaskStatus } from '../models/task.model';
+import { Task } from '../models/task.model';
 
 @Injectable({
   providedIn: 'root',

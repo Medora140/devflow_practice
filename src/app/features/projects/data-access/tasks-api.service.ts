@@ -81,8 +81,5 @@ export class TasksApiService {
     },
   ]);
   readonly tasks = this.tasksState.asReadonly();
-  getTasksByProject(projectId: string): Signal<Task[]>{
-    return computed(()=> this.tasksState().filter((task)=>
-    task.projectId === projectId));
-  }
+  
 }

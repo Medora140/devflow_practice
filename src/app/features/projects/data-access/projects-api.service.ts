@@ -75,24 +75,4 @@ export class ProjectsApiService {
   ]);
 
   readonly projects = this.projectsState.asReadonly();
-  createProject(project: Omit<Project, 'id' | 'createdAt'>): void {
-    const newProject: Project = {
-      ...project,
-      id: crypto.randomUUID(),
-      createdAt: new Date().toISOString().slice(0, 10),
-    };
-    this.projectsState.update((projects) => [newProject, ...projects]);
-  }
-  updateStatus(id: string, status: ProjectStatus): void {
-    this.projectsState.update((projects) =>
-      projects.map((project) =>
-        project.id === id
-          ? {
-              ...project,
-              status,
-            }
-          : project,
-      ),
-    );
-  }
 }

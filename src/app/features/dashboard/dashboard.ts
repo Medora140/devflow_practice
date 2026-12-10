@@ -29,7 +29,7 @@ export class Dashboard {
 
     return this.projectsService
       .projects()
-      .slice(0, 3)
+      .slice(0, 5)
       .map((project) => {
         const projectTasks = tasks.filter((task) => task.projectId === project.id);
 
